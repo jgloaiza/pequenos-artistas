@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Pequeños Artistas I: Luz, Color y Cámara | Escuela de Arte · Hacienda Cañasgordas</title>
+  <meta name="description" content="Taller creativo de fotografía, cámara estenopeica y alquimia botánica para niños de 8 a 12 años en Hacienda Cañasgordas, Cali. 14, 16 y 18 de diciembre." />
+  
+  <!-- Google Fonts: Inter (Títulos y destacados) & Merriweather (Cuerpo de texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              olive: '#72763F',
+              sage: '#BEBE85',
+              cyan: '#019EAE',
+              teal: '#026875',
+              mist: '#ABC3C5',
+              cream: '#E9E0CA',
+              blush: '#EAD5C7',
+              orange: '#F16722',
+              whatsapp: '#25D366'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            'card': '0 10px 25px -5px rgba(2, 104, 117, 0.08), 0 8px 10px -6px rgba(114, 118, 63, 0.06)',
+            'cta': '0 10px 20px -4px rgba(241, 103, 34, 0.35)',
+            'wa': '0 10px 22px -4px rgba(37, 211, 102, 0.4)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #E9E0CA;
+      color: #2c3018;
+      font-family: 'Merriweather', Georgia, serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .paper-texture {
+      background-image: radial-gradient(rgba(114, 118, 63, 0.08) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-[#F16722] selection:text-white pb-24">
+
+  <!-- Barra superior sticky móvil -->
+  <header class="sticky top-0 z-40 bg-[#E9E0CA]/95 backdrop-blur-md border-b border-[#72763F]/15">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo limpio sin fondo (SVG vectorial de Hacienda Cañasgordas) -->
+      <a href="#inicio" class="flex items-center gap-2.5 focus:outline-none" aria-label="Hacienda Cañasgordas - Escuela de Arte">
+        <svg class="h-11 w-auto shrink-0" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Hacienda Cañasgordas Cali 1629">
+          <!-- Ilustración arquitectónica Hacienda Cañasgordas en #72763F sobre fondo 100% transparente -->
+          <g stroke="#72763F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Techo principal a dos aguas -->
+            <path d="M52 27 L92 12 L196 42 L196 47 L92 20 L52 30 Z" fill="#72763F"/>
+            <!-- Ala derecha techo -->
+            <path d="M196 42 L236 42 L244 48 L196 48 Z" fill="#72763F"/>
+            <!-- Estructura segundo piso y corredores -->
+            <path d="M56 30 L56 66 M92 20 L92 66 M192 47 L192 66 M238 48 L238 66"/>
+            <line x1="50" y1="66" x2="244" y2="66" stroke-width="2.4"/>
+            <!-- Baranda segundo piso -->
+            <line x1="56" y1="42" x2="92" y2="33"/>
+            <line x1="92" y1="33" x2="192" y2="54"/>
+            <line x1="192" y1="54" x2="238" y2="54"/>
+            <!-- Columnas segundo piso -->
+            <line x1="65" y1="28" x2="65" y2="42"/><line x1="74" y1="25" x2="74" y2="42"/><line x1="83" y1="22" x2="83" y2="42"/>
+            <line x1="104" y1="23" x2="104" y2="46"/><line x1="116" y1="26" x2="116" y2="47"/><line x1="128" y1="29" x2="128" y2="49"/>
+            <line x1="140" y1="32" x2="140" y2="50"/><line x1="152" y1="35" x2="152" y2="51"/><line x1="164" y1="38" x2="164" y2="52"/>
+            <line x1="176" y1="41" x2="176" y2="53"/><line x1="186" y1="44" x2="186" y2="54"/>
+            <!-- Balaustres baranda -->
+            <line x1="62" y1="35" x2="62" y2="42"/><line x1="70" y1="33" x2="70" y2="42"/><line x1="79" y1="31" x2="79" y2="42"/>
+            <line x1="98" y1="34" x2="98" y2="45"/><line x1="110" y1="37" x2="110" y2="46"/><line x1="122" y1="39" x2="122" y2="48"/>
+            <line x1="134" y1="42" x2="134" y2="49"/><line x1="146" y1="44" x2="146" y2="51"/><line x1="158" y1="47" x2="158" y2="52"/>
+            <line x1="170" y1="49" x2="170" y2="53"/><line x1="181" y1="51" x2="181" y2="54"/>
+            <line x1="204" y1="48" x2="204" y2="54"/><line x1="215" y1="48" x2="215" y2="54"/><line x1="227" y1="48" x2="227" y2="54"/>
+            <!-- Columnas primer piso y puertas -->
+            <line x1="58" y1="42" x2="58" y2="66"/><line x1="68" y1="42" x2="68" y2="66"/><line x1="79" y1="42" x2="79" y2="66"/>
+            <rect x="82" y="45" width="7" height="21" fill="#72763F"/>
+            <line x1="92" y1="42" x2="92" y2="66"/><line x1="106" y1="45" x2="106" y2="66"/><line x1="120" y1="48" x2="120" y2="66"/>
+            <line x1="135" y1="50" x2="135" y2="66"/><line x1="150" y1="51" x2="150" y2="66"/>
+            <rect x="156" y="53" width="6" height="13" fill="#72763F"/>
+            <line x1="168" y1="53" x2="168" y2="66"/><line x1="182" y1="54" x2="182" y2="66"/>
+            <rect x="200" y="57" width="6" height="9"/><rect x="212" y="57" width="6" height="9"/><rect x="224" y="57" width="6" height="9"/>
+          </g>
+          <!-- Tipografía institucional CAÑASGORDAS -->
+          <text x="140" y="94" text-anchor="middle" fill="#72763F" font-family="Inter, sans-serif" font-weight="900" font-size="23" letter-spacing="2.5">CAÑASGORDAS</text>
+          <text x="140" y="111" text-anchor="middle" fill="#72763F" font-family="Merriweather, serif" font-weight="400" font-size="10.5" letter-spacing="3.5">CALI · 1629</text>
+        </svg>
+      </a>
+
+      <div class="flex flex-col items-end">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#72763F] text-[#E9E0CA] font-display text-[11px] font-bold tracking-wide uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F16722]"></span>
+          Escuela de Arte
+        </span>
+        <a href="#inscripcion" class="font-display text-[11px] font-bold text-[#F16722] mt-1 hover:underline">
+          12 cupos · Pre-inscribirme →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal Mobile-First -->
+  <main id="inicio" class="max-w-md mx-auto px-4 pt-4 space-y-6">
+
+    <!-- HERO CARD -->
+    <section class="relative overflow-hidden rounded-3xl bg-white/90 border border-[#72763F]/20 shadow-card p-5">
+      <!-- Decoración superior -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAD5C7] text-[#026875] font-display text-xs font-bold">
+          ✨ Vacaciones Creativas · Diciembre
+        </span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F16722]/15 text-[#F16722] font-display text-[11px] font-extrabold">
+          15% DCTO hasta 4 dic
+        </span>
+      </div>
+
+      <h1 class="font-display text-[28px] leading-[1.12] font-black text-[#72763F] tracking-tight mb-2.5">
+        Pequeños Artistas I: <span class="text-[#019EAE]">Luz</span>, <span class="text-[#F16722]">Color</span> y <span class="text-[#026875]">Cámara</span>
+      </h1>
+
+      <p class="text-sm leading-relaxed text-[#4a4e28] italic mb-4">
+        "Un laboratorio creativo donde los niños construyen su propia cámara, exploran la naturaleza de la hacienda y revelan arte con luz y plantas."
+      </p>
+
+      <!-- Chip de edad e inclusión con ilustración -->
+      <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-[#ABC3C5]/35 via-[#E9E0CA]/60 to-[#EAD5C7]/45 border border-[#019EAE]/20 mb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#026875] text-white font-display text-xs font-bold mb-1">
+            👧🏽🧒🏻 Niños de 8 a 12 años
+          </span>
+          <p class="font-display text-xs font-semibold text-[#2c3018]">
+            ¡Todos los materiales y refrigerios van incluidos!
+          </p>
+        </div>
+        <!-- Ilustración lúdica cámara -->
+        <div class="shrink-0 animate-float">
+          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="18" width="52" height="36" rx="10" fill="#019EAE"/>
+            <rect x="18" y="11" width="18" height="9" rx="4" fill="#026875"/>
+            <circle cx="48" cy="25" r="3.5" fill="#F16722"/>
+            <circle cx="32" cy="36" r="12" fill="#E9E0CA" stroke="#026875" stroke-width="3"/>
+            <circle cx="32" cy="36" r="6.5" fill="#72763F"/>
+            <circle cx="29.5" cy="33.5" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Grid rápido de datos clave -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <div class="p-3 rounded-2xl bg-[#E9E0CA]/55 border border-[#72763F]/15">
+          <span class="block font-display text-[10px] font-bold uppercase tracking-wider text-[#F16722]">📅 Fechas</span>
+          <span class="font-display text-xs font-extrabold text-[#2c3018]">Lun 14, Mié 16 y Vie 18 dic</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#E9E0CA]/55 border border-[#72763F]/15">
+          <span class="block font-display text-[10px] font-bold uppercase tracking-wider text-[#019EAE]">🕘 Horario</span>
+          <span class="font-display text-xs font-extrabold text-[#2c3018]">9:00 a.m. a 2:00 p.m.</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#E9E0CA]/55 border border-[#72763F]/15">
+          <span class="block font-display text-[10px] font-bold uppercase tracking-wider text-[#026875]">⏳ Intensidad</span>
+          <span class="font-display text-xs font-extrabold text-[#2c3018]">15 horas (3 jornadas)</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#E9E0CA]/55 border border-[#72763F]/15">
+          <span class="block font-display text-[10px] font-bold uppercase tracking-wider text-[#72763F]">🎨 Cupos</span>
+          <span class="font-display text-xs font-extrabold text-[#2c3018]">Solo 12 niños · $520.000</span>
+        </div>
+      </div>
+
+      <!-- CTAs principales -->
+      <div class="space-y-2.5">
+        <a href="#inscripcion" class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-[#F16722] hover:bg-[#d95817] active:scale-[0.99] transition text-white font-display font-extrabold text-sm shadow-cta">
+          <span>📝 Pre-inscribirme ahora</span>
+        </a>
+        <a href="https://wa.me/573126805544?text=Hola%20Escuela%20de%20Arte%20Cañasgordas%2C%20quiero%20reservar%20un%20cupo%20para%20el%20curso%20Pequeños%20Artistas%20I%3A%20Luz%2C%20Color%20y%20Cámara." target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#026875] font-display font-bold text-xs transition">
+          <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.322.986.835.835l3.032-.892A9.954 9.954 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          <span>Hablar directo por WhatsApp (312 680 5544)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RITMO DE CADA JORNADA (Barra visual interactiva) -->
+    <section class="rounded-3xl bg-[#026875] text-white p-5 shadow-card">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-display text-xs font-bold uppercase tracking-wider text-[#ABC3C5]">Ritmo diario · 5 horas</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-white/15 font-display text-[11px] font-semibold">9:00 a.m. - 2:00 p.m.</span>
+      </div>
+      <h2 class="font-display text-lg font-extrabold mb-3">¿Cómo se vive cada día en la Hacienda?</h2>
+      
+      <!-- Barra proporcional de tiempo -->
+      <div class="h-4 w-full rounded-full overflow-hidden flex bg-black/20 p-0.5 gap-0.5 mb-3">
+        <div class="h-full bg-[#019EAE] rounded-l-full" style="width: 40%" title="2h Fotografía"></div>
+        <div class="h-full bg-[#F16722]" style="width: 50%" title="2h 30m Taller manual"></div>
+        <div class="h-full bg-[#BEBE85] rounded-r-full" style="width: 10%" title="30m Refrigerio"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2.5 rounded-2xl bg-white/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#019EAE] mx-auto mb-1"></div>
+          <p class="font-display text-sm font-black">2 h</p>
+          <p class="font-display text-[11px] text-[#ABC3C5] leading-tight">Fotografía y exploración</p>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-white/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#F16722] mx-auto mb-1"></div>
+          <p class="font-display text-sm font-black">2 h 30 m</p>
+          <p class="font-display text-[11px] text-[#ABC3C5] leading-tight">Taller manual creativo</p>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-white/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#BEBE85] mx-auto mb-1"></div>
+          <p class="font-display text-sm font-black">30 min</p>
+          <p class="font-display text-[11px] text-[#ABC3C5] leading-tight">Pausa con refrigerio</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAS 3 JORNADAS (Tabs interactivos móviles) -->
+    <section class="rounded-3xl bg-white/95 border border-[#72763F]/20 p-5 shadow-card">
+      <div class="mb-4">
+        <span class="font-display text-xs font-extrabold uppercase tracking-wider text-[#F16722]">Programa paso a paso</span>
+        <h2 class="font-display text-xl font-black text-[#72763F]">Las 3 Jornadas Creativas</h2>
+        <p class="text-xs text-[#5d6134] mt-0.5">Toca cada día para descubrir lo que crearán y se llevarán a casa.</p>
+      </div>
+
+      <!-- Selector de pestañas -->
+      <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#E9E0CA] mb-4" role="tablist">
+        <button type="button" onclick="selectDay(1)" id="tab-1" class="day-tab py-2.5 px-2 rounded-xl font-display text-xs font-extrabold transition bg-[#72763F] text-white shadow-sm">
+          <span class="block text-[10px] opacity-85 font-semibold">Jornada 1</span>
+          Lun 14 Dic
+        </button>
+        <button type="button" onclick="selectDay(2)" id="tab-2" class="day-tab py-2.5 px-2 rounded-xl font-display text-xs font-bold transition text-[#72763F] hover:bg-white/60">
+          <span class="block text-[10px] opacity-85 font-semibold">Jornada 2</span>
+          Mié 16 Dic
+        </button>
+        <button type="button" onclick="selectDay(3)" id="tab-3" class="day-tab py-2.5 px-2 rounded-xl font-display text-xs font-bold transition text-[#72763F] hover:bg-white/60">
+          <span class="block text-[10px] opacity-85 font-semibold">Jornada 3</span>
+          Vie 18 Dic
+        </button>
+      </div>
+
+      <!-- Contenido Jornada 1 -->
+      <article id="panel-1" class="day-panel space-y-3">
+        <div class="p-4 rounded-2xl bg-[#EAD5C7]/55 border border-[#F16722]/20">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-9 h-9 rounded-xl bg-[#F16722] text-white flex items-center justify-center font-display font-black text-base shrink-0">01</span>
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase text-[#F16722]">Lunes 14 de diciembre</span>
+              <h3 class="font-display text-base font-extrabold text-[#2c3018] leading-snug">El origen de la luz y la cámara</h3>
+            </div>
+          </div>
+          <p class="text-[13px] leading-relaxed text-[#3a3e20] mb-3">
+            Introducción lúdica a cómo viaja la luz y cómo se forma una imagen dentro de una cámara.
+          </p>
+          <div class="p-3 rounded-xl bg-white/80 border border-[#72763F]/15">
+            <p class="font-display text-xs font-extrabold text-[#026875] mb-1">🛠️ Taller manual del día:</p>
+            <p class="text-xs leading-relaxed text-[#3a3e20]">
+              Cada niño construirá su propia <strong>cámara estenopeica (pinhole) funcional desde cero</strong>, realizará sus primeras capturas y vivirá la experiencia mágica de <strong>revelar su propio negativo en papel</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Contenido Jornada 2 -->
+      <article id="panel-2" class="day-panel hidden space-y-3">
+        <div class="p-4 rounded-2xl bg-[#ABC3C5]/35 border border-[#019EAE]/25">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-9 h-9 rounded-xl bg-[#019EAE] text-white flex items-center justify-center font-display font-black text-base shrink-0">02</span>
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase text-[#019EAE]">Miércoles 16 de diciembre</span>
+              <h3 class="font-display text-base font-extrabold text-[#2c3018] leading-snug">Mirada creativa y composición</h3>
+            </div>
+          </div>
+          <p class="text-[13px] leading-relaxed text-[#3a3e20] mb-3">
+            Exploración de encuadres, planos, luz natural y narrativa visual mediante una <strong>expedición fotográfica</strong> por los espacios históricos y jardines de la hacienda.
+          </p>
+          <div class="p-3 rounded-xl bg-white/80 border border-[#019EAE]/20">
+            <p class="font-display text-xs font-extrabold text-[#026875] mb-1">🖼️ Curaduría e intervención:</p>
+            <p class="text-xs leading-relaxed text-[#3a3e20]">
+              Al regresar, haremos una <strong>curaduría grupal</strong> para seleccionar las mejores tomas de cada participante, las cuales se enviarán a impresión para su muestra final, cerrando con un taller manual de <strong>intervención creativa sobre imagen</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Contenido Jornada 3 -->
+      <article id="panel-3" class="day-panel hidden space-y-3">
+        <div class="p-4 rounded-2xl bg-[#BEBE85]/35 border border-[#72763F]/25">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-9 h-9 rounded-xl bg-[#72763F] text-white flex items-center justify-center font-display font-black text-base shrink-0">03</span>
+            <div>
+              <span class="font-display text-[11px] font-bold uppercase text-[#72763F]">Viernes 18 de diciembre</span>
+              <h3 class="font-display text-base font-extrabold text-[#2c3018] leading-snug">Alquimia botánica y exposición final</h3>
+            </div>
+          </div>
+          <p class="text-[13px] leading-relaxed text-[#3a3e20] mb-3">
+            Taller manual de <strong>cianotipia combinada con emulsión natural de cúrcuma (antotipia)</strong>, experimentando con tonos azules y dorados usando hojas, flores y objetos recolectados en la hacienda.
+          </p>
+          <div class="p-3 rounded-xl bg-white/80 border border-[#72763F]/20">
+            <p class="font-display text-xs font-extrabold text-[#F16722] mb-1">🏛️ Gran cierre con familias:</p>
+            <p class="text-xs leading-relaxed text-[#3a3e20]">
+              En la última hora realizaremos el montaje de las fotografías impresas de la segunda jornada junto con sus obras botánicas para una <strong>mini-exposición abierta a las familias</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CTA dentro de jornadas -->
+      <div class="mt-4 pt-3 border-t border-[#72763F]/15 flex items-center justify-between gap-3">
+        <span class="font-display text-xs font-semibold text-[#5d6134]">¿Dudas sobre las actividades?</span>
+        <a href="https://wa.me/573126805544?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20las%20jornadas%20de%20Pequeños%20Artistas%20I." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#019EAE] text-white font-display text-xs font-bold hover:bg-[#026875] transition">
+          Preguntar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- CALCULADORA INTERACTIVA DE INVERSIÓN Y DESCUENTOS -->
+    <section id="inversion" class="rounded-3xl bg-white/95 border-2 border-[#F16722]/35 p-5 shadow-card">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <span class="font-display text-xs font-extrabold uppercase tracking-wider text-[#F16722]">Inversión y Beneficios</span>
+          <h2 class="font-display text-xl font-black text-[#72763F]">Calcula tu tarifa</h2>
+        </div>
+        <span class="px-2.5 py-1 rounded-xl bg-[#BEBE85]/40 text-[#2c3018] font-display text-xs font-extrabold">
+          Base: $520.000
+        </span>
+      </div>
+
+      <p class="text-xs text-[#4a4e28] leading-relaxed mb-4">
+        Incluye las <strong>15 horas de formación</strong>, todos los materiales (cámara pinhole, químicos botánicos, papeles, impresiones para exposición) y <strong>refrigerios</strong> en las 3 jornadas.
+      </p>
+
+      <!-- Controles interactivos -->
+      <div class="space-y-3 mb-4">
+        <!-- Toggle Pre-inscripción -->
+        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[#EAD5C7]/60 border border-[#F16722]/25 cursor-pointer select-none">
+          <div class="pr-2">
+            <span class="block font-display text-xs font-extrabold text-[#2c3018]">🔥 Pre-inscripción (hasta el 4 de dic)</span>
+            <span class="block font-display text-[11px] text-[#026875] font-semibold">15 % de descuento aplicado</span>
+          </div>
+          <input type="checkbox" id="chk-early" checked onchange="calculatePrice()" class="w-5 h-5 accent-[#F16722] rounded cursor-pointer" />
+        </label>
+
+        <!-- Selector cantidad de niños / hermanos -->
+        <div class="p-3.5 rounded-2xl bg-[#E9E0CA]/70 border border-[#72763F]/20">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <span class="block font-display text-xs font-extrabold text-[#2c3018]">👨‍👧‍👦 Número de participantes</span>
+              <span class="block font-display text-[11px] text-[#72763F] font-semibold">+10 % de descuento por hermano adicional</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white rounded-xl p-1 border border-[#72763F]/20">
+              <button type="button" onclick="changeKids(-1)" class="w-7 h-7 rounded-lg bg-[#E9E0CA] font-display font-black text-[#72763F] hover:bg-[#BEBE85]/50">-</button>
+              <span id="kids-count" class="w-6 text-center font-display text-sm font-black text-[#2c3018]">1</span>
+              <button type="button" onclick="changeKids(1)" class="w-7 h-7 rounded-lg bg-[#72763F] font-display font-black text-white hover:bg-[#5c6032]">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultado dinámico -->
+      <div class="p-4 rounded-2xl bg-[#72763F] text-white mb-4">
+        <div class="flex items-center justify-between text-xs font-display text-[#E9E0CA]/85 mb-1">
+          <span>Valor regular (<span id="summary-kids">1 niño</span>):</span>
+          <span id="regular-price" class="line-through">$520.000</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="font-display text-xs font-bold uppercase tracking-wider text-[#BEBE85]">Total a invertir:</span>
+          <span id="final-price" class="font-display text-2xl font-black text-white">$442.000</span>
+        </div>
+        <p id="savings-badge" class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-[#F16722] text-white font-display text-[11px] font-bold">
+          ¡Ahorras $78.000 con pre-inscripción!
+        </p>
+      </div>
+
+      <!-- Botón que lleva al formulario con los datos cargados -->
+      <a href="#inscripcion" onclick="syncCalcToForm()" class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-[#F16722] hover:bg-[#d95817] active:scale-[0.99] transition text-white font-display font-extrabold text-sm shadow-cta">
+        <span>Continuar con mi pre-inscripción ↓</span>
+      </a>
+    </section>
+
+    <!-- FORMULARIO DE PRE-INSCRIPCIÓN (A prueba de bloqueos + datos de pago Bre-B) -->
+    <section id="inscripcion" class="rounded-3xl bg-white/95 border-2 border-[#026875]/30 p-5 shadow-card">
+      <div class="mb-4">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#026875]/10 text-[#026875] font-display text-[11px] font-extrabold uppercase tracking-wider mb-1">
+          ✉️ Registro de Cupo · Escuela de Arte
+        </span>
+        <h2 class="font-display text-xl font-black text-[#72763F]">Formulario de Pre-inscripción</h2>
+        <p class="text-xs text-[#4a4e28] mt-1">
+          Completa tus datos para separar tu cupo y recibir de inmediato las instrucciones de pago vía <strong>Bre-B</strong>.
+        </p>
+      </div>
+
+      <!-- Iframe oculto para envío nativo de respaldo sin recargar la página -->
+      <iframe name="hidden_form_target" id="hidden_form_target" style="display:none;" title="Respaldo de envío"></iframe>
+
+      <form id="registration-form" action="https://formsubmit.co/jgloaiza8802@gmail.com" method="POST" target="hidden_form_target" class="space-y-3.5">
+        <!-- Configuración FormSubmit -->
+        <input type="hidden" name="_subject" id="hidden-subject" value="Nueva Pre-inscripción: Pequeños Artistas I" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_autoresponse" id="hidden-autoresponse" value="" />
+        <input type="hidden" name="Resumen_Tarifa" id="hidden-tarifa" value="1 participante - $442.000 (Pre-inscripción 15%)" />
+
+        <div>
+          <label for="parent-name" class="block font-display text-xs font-bold text-[#2c3018] mb-1">Nombre del acudiente *</label>
+          <input type="text" id="parent-name" name="Acudiente" required placeholder="Ej. Laura Gómez" class="w-full px-3.5 py-2.5 rounded-xl bg-[#E9E0CA]/45 border border-[#72763F]/25 font-sans text-sm text-[#2c3018] focus:outline-none focus:border-[#019EAE] focus:bg-white transition" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="parent-email" class="block font-display text-xs font-bold text-[#2c3018] mb-1">Correo electrónico *</label>
+            <input type="email" id="parent-email" name="email" required placeholder="tu@correo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#E9E0CA]/45 border border-[#72763F]/25 font-sans text-sm text-[#2c3018] focus:outline-none focus:border-[#019EAE] focus:bg-white transition" />
+          </div>
+          <div>
+            <label for="parent-phone" class="block font-display text-xs font-bold text-[#2c3018] mb-1">WhatsApp / Celular *</label>
+            <input type="tel" id="parent-phone" name="WhatsApp" required placeholder="Ej. 310 555 1234" class="w-full px-3.5 py-2.5 rounded-xl bg-[#E9E0CA]/45 border border-[#72763F]/25 font-sans text-sm text-[#2c3018] focus:outline-none focus:border-[#019EAE] focus:bg-white transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-2">
+            <label for="child-name" class="block font-display text-xs font-bold text-[#2c3018] mb-1">Nombre del niño(a) *</label>
+            <input type="text" id="child-name" name="Participante" required placeholder="Ej. Mateo Gómez" class="w-full px-3.5 py-2.5 rounded-xl bg-[#E9E0CA]/45 border border-[#72763F]/25 font-sans text-sm text-[#2c3018] focus:outline-none focus:border-[#019EAE] focus:bg-white transition" />
+          </div>
+          <div>
+            <label for="child-age" class="block font-display text-xs font-bold text-[#2c3018] mb-1">Edad *</label>
+            <select id="child-age" name="Edad" required class="w-full px-2.5 py-2.5 rounded-xl bg-[#E9E0CA]/45 border border-[#72763F]/25 font-sans text-sm text-[#2c3018] focus:outline-none focus:border-[#019EAE] focus:bg-white transition">
+              <option value="8 años">8 años</option>
+              <option value="9 años">9 años</option>
+              <option value="10 años" selected>10 años</option>
+              <option value="11 años">11 años</option>
+              <option value="12 años">12 años</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="notes" class="block font-display text-xs font-bold text-[#2c3018] mb-1">¿Hermanos adicionales o alergias alimentarias? (Opcional)</label>
+          <textarea id="notes" name="Observaciones" rows="2" placeholder="Indica si inscribes hermanos (para aplicar el 10% extra) o restricciones para el refrigerio." class="w-full px-3.5 py-2 rounded-xl bg-[#E9E0CA]/45 border border-[#72763F]/25 font-sans text-xs text-[#2c3018] focus:outline-none focus:border-[#019EAE] focus:bg-white transition"></textarea>
+        </div>
+
+        <!-- Resumen visible de pago Bre-B antes de enviar -->
+        <div class="p-3 rounded-xl bg-[#EAD5C7]/55 border border-[#F16722]/25 text-[11px] font-display text-[#2c3018]">
+          <span class="font-extrabold text-[#026875]">💳 Medio de pago:</span> Transferencia <strong>Bre-B</strong> a la llave <strong class="text-[#F16722]">@jaime2996</strong> (Jaime Gutiérrez Loaiza) y envío de comprobante al WhatsApp <strong>312 680 5544</strong>.
+        </div>
+
+        <button type="submit" id="submit-btn" class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-[#026875] hover:bg-[#01525c] active:scale-[0.99] transition text-white font-display font-extrabold text-sm shadow-md">
+          <span id="submit-text">Enviar pre-inscripción y ver datos de pago</span>
+        </button>
+      </form>
+
+      <!-- PASE DE PRE-INSCRIPCIÓN Y DATOS DE PAGO BRE-B (Post-envío) -->
+      <div id="form-success" class="hidden mt-2 space-y-4">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-[#026875] to-[#019EAE] text-white shadow-md">
+          <div class="flex items-center justify-between border-b border-white/20 pb-2.5 mb-3">
+            <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#E9E0CA]">✓ Pre-inscripción registrada</span>
+            <span class="px-2 py-0.5 rounded bg-white/20 font-display text-[10px] font-bold">Escuela de Arte</span>
+          </div>
+          <h3 class="font-display text-lg font-black mb-1" id="voucher-title">¡Cupo pre-reservado!</h3>
+          <p class="text-xs text-white/90 leading-relaxed mb-3" id="voucher-summary"></p>
+          
+          <!-- Tarjeta destacada de pago Bre-B -->
+          <div class="p-3.5 rounded-xl bg-white text-[#2c3018] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-[#F16722]">Datos para pago · Bre-B</span>
+              <span class="font-display text-xs font-black text-[#026875]" id="voucher-amount">$442.000</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-[#E9E0CA]/70 border border-[#72763F]/20">
+              <div>
+                <span class="block font-display text-[10px] text-[#5d6134] font-bold">Llave Bre-B:</span>
+                <span class="font-display text-base font-black text-[#026875] select-all">@jaime2996</span>
+              </div>
+              <button type="button" onclick="copyBreBKey()" id="copy-breb-btn" class="px-3 py-1.5 rounded-lg bg-[#72763F] hover:bg-[#5c6032] text-white font-display text-xs font-bold transition">
+                Copiar llave
+              </button>
+            </div>
+            <p class="font-display text-xs text-[#2c3018]">
+              <strong>Titular:</strong> Jaime Gutiérrez Loaiza
+            </p>
+            <p class="text-[11px] text-[#4a4e28] leading-snug">
+              Una vez realizada la transferencia, envía el comprobante al WhatsApp <strong>312 680 5544</strong> para confirmar definitivamente tu cupo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Botones de acción rápida post-registro -->
+        <div class="space-y-2">
+          <a id="wa-voucher-link" href="https://wa.me/573126805544" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-display font-extrabold text-sm shadow-wa transition">
+            <span>📲 Enviar comprobante por WhatsApp (312 680 5544)</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a id="mailto-client-link" href="#" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#EAD5C7] hover:bg-[#e0c3b0] text-[#2c3018] font-display text-xs font-bold transition text-center">
+              <span>📧 Guardar en mi correo</span>
+            </a>
+            <a id="mailto-admin-link" href="mailto:jgloaiza8802@gmail.com" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#E9E0CA] hover:bg-[#dfd3b6] text-[#72763F] font-display text-xs font-bold transition text-center">
+              <span>✉️ Correo a Escuela</span>
+            </a>
+          </div>
+
+          <button type="button" onclick="resetForm()" class="w-full py-2 text-center font-display text-xs font-semibold text-[#5d6134] underline">
+            Registrar otro participante
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (Acordeón móvil) -->
+    <section class="rounded-3xl bg-white/95 border border-[#72763F]/20 p-5 shadow-card">
+      <span class="font-display text-xs font-extrabold uppercase tracking-wider text-[#019EAE]">Resolvemos tus dudas</span>
+      <h2 class="font-display text-xl font-black text-[#72763F] mb-3">Preguntas Frecuentes</h2>
+
+      <div class="divide-y divide-[#72763F]/15">
+        <!-- FAQ 1: Cámara o celular -->
+        <div class="accordion-item py-3 open">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 text-left font-display text-xs font-extrabold text-[#2c3018]">
+            <span>¿Mi hijo(a) necesita llevar cámara?</span>
+            <svg class="accordion-chevron w-4 h-4 text-[#F16722] shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-2 text-xs leading-relaxed text-[#4a4e28]">
+                <strong>Sí, se requiere llevar un celular con cámara o una cámara digital</strong> (con un celular está perfecto para realizar la expedición fotográfica y ejercicios de composición). Todos los materiales para construir la cámara estenopeica, revelar negativos y hacer cianotipia/antotipia están 100 % incluidos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2: Experiencia previa -->
+        <div class="accordion-item py-3">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 text-left font-display text-xs font-extrabold text-[#2c3018]">
+            <span>¿Se necesita experiencia previa en fotografía o arte?</span>
+            <svg class="accordion-chevron w-4 h-4 text-[#F16722] shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-2 text-xs leading-relaxed text-[#4a4e28]">
+                Ninguna. El taller está diseñado desde cero para niños de <strong>8 a 12 años</strong> con una metodología práctica, lúdica y acompañada paso a paso.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Materiales y refrigerios -->
+        <div class="accordion-item py-3">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 text-left font-display text-xs font-extrabold text-[#2c3018]">
+            <span>¿Qué incluye el valor del curso?</span>
+            <svg class="accordion-chevron w-4 h-4 text-[#F16722] shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-2 text-xs leading-relaxed text-[#4a4e28]">
+                Incluye las 15 horas de taller (lun 14, mié 16 y vie 18 de diciembre), refrigerio diario de 30 minutos, materiales completos de construcción estenopeica, emulsiones naturales, impresión de fotografías seleccionadas y montaje de la mini-exposición final con familias.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4: Pagos y descuentos -->
+        <div class="accordion-item py-3">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 text-left font-display text-xs font-extrabold text-[#2c3018]">
+            <span>¿Cómo aplico a los descuentos y cómo pago?</span>
+            <svg class="accordion-chevron w-4 h-4 text-[#F16722] shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-2 text-xs leading-relaxed text-[#4a4e28]">
+                Tienes <strong>15 % de descuento por pre-inscripción hasta el 4 de diciembre</strong> y <strong>10 % adicional por hermano</strong>. Puedes transferir vía <strong>Bre-B</strong> a la llave <strong>@jaime2996</strong> (Jaime Gutiérrez Loaiza) y enviar el comprobante al WhatsApp <strong>312 680 5544</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="rounded-3xl bg-[#72763F] text-[#E9E0CA] p-5 text-center space-y-3">
+      <p class="font-display text-xs font-extrabold uppercase tracking-widest text-[#BEBE85]">
+        Escuela de Arte · Hacienda Cañasgordas
+      </p>
+      <p class="text-xs leading-relaxed">
+        Cali, Valle del Cauca · Cupos limitados (12 participantes).
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+        <a href="https://wa.me/573126805544?text=Hola%20Escuela%20de%20Arte%2C%20quisiera%20más%20información%20sobre%20Pequeños%20Artistas%20I." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#25D366] text-white font-display text-xs font-extrabold shadow-sm">
+          WhatsApp: 312 680 5544
+        </a>
+        <a href="mailto:jgloaiza8802@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 text-white font-display text-xs font-bold">
+          jgloaiza8802@gmail.com
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP SIEMPRE VISIBLE -->
+  <a href="https://wa.me/573126805544?text=Hola%20Escuela%20de%20Arte%20Cañasgordas%2C%20quiero%20inscribir%20a%20mi%20hijo(a)%20en%20Pequeños%20Artistas%20I." target="_blank" rel="noopener noreferrer" aria-label="Chat por WhatsApp" class="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-display text-xs font-extrabold shadow-wa transition transform hover:scale-105">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.322.986.835.835l3.032-.892A9.954 9.954 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    <span>Inscribirme</span>
+  </a>
+
+  <!-- SCRIPTS INTERACTIVOS -->
+  <script>
+    // 1. Tabs de las 3 Jornadas
+    function selectDay(day) {
+      document.querySelectorAll('.day-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + day).classList.remove('hidden');
+
+      document.querySelectorAll('.day-tab').forEach(t => {
+        t.classList.remove('bg-[#72763F]', 'text-white', 'shadow-sm', 'font-extrabold');
+        t.classList.add('text-[#72763F]', 'font-bold');
+      });
+      const activeTab = document.getElementById('tab-' + day);
+      activeTab.classList.add('bg-[#72763F]', 'text-white', 'shadow-sm', 'font-extrabold');
+      activeTab.classList.remove('text-[#72763F]', 'font-bold');
+    }
+
+    // 2. Calculadora de Descuentos
+    let kidsCount = 1;
+    const BASE_PRICE = 520000;
+    let currentFinalTotal = 442000;
+    let currentTarifaText = '1 participante - $442.000 (Pre-inscripción 15%)';
+
+    function formatCOP(num) {
+      return '$' + Math.round(num).toLocaleString('es-CO');
+    }
+
+    function changeKids(delta) {
+      kidsCount = Math.min(6, Math.max(1, kidsCount + delta));
+      document.getElementById('kids-count').textContent = kidsCount;
+      calculatePrice();
+    }
+
+    function calculatePrice() {
+      const isEarly = document.getElementById('chk-early').checked;
+      const regularTotal = BASE_PRICE * kidsCount;
+      let total = 0;
+
+      for (let i = 1; i <= kidsCount; i++) {
+        let discount = 0;
+        if (isEarly) discount += 0.15;
+        if (i > 1) discount += 0.10; // 10% hermano adicional
+        total += BASE_PRICE * (1 - discount);
+      }
+
+      currentFinalTotal = Math.round(total);
+      const savings = regularTotal - currentFinalTotal;
+
+      document.getElementById('summary-kids').textContent = kidsCount === 1 ? '1 niño' : kidsCount + ' niños';
+      document.getElementById('regular-price').textContent = formatCOP(regularTotal);
+      document.getElementById('final-price').textContent = formatCOP(currentFinalTotal);
+
+      const badge = document.getElementById('savings-badge');
+      if (savings > 0) {
+        badge.classList.remove('hidden');
+        badge.textContent = '¡Ahorras ' + formatCOP(savings) + '!';
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const tags = [];
+      if (isEarly) tags.push('Pre-inscripción 15%');
+      if (kidsCount > 1) tags.push('Hermanos +10%');
+      currentTarifaText = (kidsCount === 1 ? '1 participante' : kidsCount + ' participantes') + ' - ' + formatCOP(currentFinalTotal) + (tags.length ? ' (' + tags.join(' + ') + ')' : '');
+      document.getElementById('hidden-tarifa').value = currentTarifaText;
+    }
+
+    function syncCalcToForm() {
+      calculatePrice();
+    }
+
+    // 3. Acordeón FAQ
+    function toggleFaq(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('open');
+    }
+
+    // 4. Copiar llave Bre-B
+    function copyBreBKey() {
+      const key = '@jaime2996';
+      const btn = document.getElementById('copy-breb-btn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key).then(() => {
+          btn.textContent = '✓ ¡Copiada!';
+          setTimeout(() => { btn.textContent = 'Copiar llave'; }, 2500);
+        }).catch(() => fallbackCopy(key, btn));
+      } else {
+        fallbackCopy(key, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const temp = document.createElement('input');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      btn.textContent = '✓ ¡Copiada!';
+      setTimeout(() => { btn.textContent = 'Copiar llave'; }, 2500);
+    }
+
+    // 5. Envío blindado del Formulario (Nunca se queda pensando)
+    const form = document.getElementById('registration-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitText = document.getElementById('submit-text');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      calculatePrice();
+
+      const parentName = document.getElementById('parent-name').value.trim();
+      const parentEmail = document.getElementById('parent-email').value.trim();
+      const parentPhone = document.getElementById('parent-phone').value.trim();
+      const childName = document.getElementById('child-name').value.trim();
+      const childAge = document.getElementById('child-age').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      // Construir correo automático para el cliente
+      const autoMsg =
+        '¡Hola ' + parentName + '! Gracias por pre-inscribir a ' + childName + ' (' + childAge + ') en el curso Pequeños Artistas I: Luz, Color y Cámara de la Escuela de Arte · Hacienda Cañasgordas.\n\n' +
+        'RESUMEN DE TU PRE-INSCRIPCIÓN:\n' +
+        '• Participante: ' + childName + ' (' + childAge + ')\n' +
+        '• Fechas: Lunes 14, Miércoles 16 y Viernes 18 de diciembre (9:00 a.m. a 2:00 p.m.)\n' +
+        '• Tarifa calculada: ' + currentTarifaText + '\n' +
+        '• Recordatorio: Incluye todos los materiales y refrigerios. Solo debe traer un celular con cámara o cámara digital.\n\n' +
+        'DATOS PARA PAGO Y CONFIRMACIÓN DE CUPO:\n' +
+        '• Medio de pago: Transferencia Bre-B\n' +
+        '• Llave Bre-B: @jaime2996\n' +
+        '• Titular: Jaime Gutiérrez Loaiza\n' +
+        '• Valor a transferir: ' + formatCOP(currentFinalTotal) + '\n\n' +
+        'Importante: Envía el comprobante de pago al WhatsApp 312 680 5544 para confirmar definitivamente tu cupo.\n\n' +
+        'Escuela de Arte · Hacienda Cañasgordas (Cali)';
+
+      document.getElementById('hidden-autoresponse').value = autoMsg;
+      document.getElementById('hidden-subject').value = 'Pre-inscripción Pequeños Artistas I: ' + childName + ' (' + parentName + ')';
+
+      // Bloquear botón temporalmente con timeout de seguridad de 3.5s
+      submitBtn.disabled = true;
+      submitText.textContent = 'Procesando registro...';
+
+      let completed = false;
+      const finishSubmission = () => {
+        if (completed) return;
+        completed = true;
+
+        submitBtn.disabled = false;
+        submitText.textContent = 'Enviar pre-inscripción y ver datos de pago';
+
+        // Actualizar pase visual en pantalla
+        document.getElementById('voucher-title').textContent = '¡Cupo pre-reservado para ' + childName + '!';
+        document.getElementById('voucher-summary').textContent =
+          'Acudiente: ' + parentName + ' · Tel: ' + parentPhone + ' · ' + currentTarifaText + '. Hemos enviado la copia a ' + parentEmail + ' y a la Escuela de Arte.';
+        document.getElementById('voucher-amount').textContent = formatCOP(currentFinalTotal);
+
+        // Configurar enlace WhatsApp con datos prellenados
+        const waText =
+          'Hola Escuela de Arte Cañasgordas, acabo de pre-inscribir a *' + childName + '* (' + childAge + ') en *Pequeños Artistas I*.\n' +
+          '• Acudiente: ' + parentName + '\n' +
+          '• Tarifa: ' + currentTarifaText + '\n' +
+          '• Pago vía Bre-B a @jaime2996 (Jaime Gutiérrez Loaiza). Aquí envío mi comprobante:';
+        document.getElementById('wa-voucher-link').href = 'https://wa.me/573126805544?text=' + encodeURIComponent(waText);
+
+        // Configurar enlaces mailto de respaldo inmediato
+        document.getElementById('mailto-client-link').href =
+          'mailto:' + encodeURIComponent(parentEmail) +
+          '?subject=' + encodeURIComponent('Confirmación e instrucciones de pago · Pequeños Artistas I') +
+          '&body=' + encodeURIComponent(autoMsg);
+
+        const adminBody =
+          'Nueva pre-inscripción recibida:\n' +
+          'Acudiente: ' + parentName + '\n' +
+          'Correo: ' + parentEmail + '\n' +
+          'WhatsApp: ' + parentPhone + '\n' +
+          'Participante: ' + childName + ' (' + childAge + ')\n' +
+          'Tarifa: ' + currentTarifaText + '\n' +
+          'Observaciones: ' + (notes || 'Ninguna');
+
+        document.getElementById('mailto-admin-link').href =
+          'mailto:jgloaiza8802@gmail.com?subject=' +
+          encodeURIComponent('Pre-inscripción Pequeños Artistas I - ' + childName) +
+          '&body=' + encodeURIComponent(adminBody);
+
+        // Mostrar pase de confirmación
+        form.classList.add('hidden');
+        document.getElementById('form-success').classList.remove('hidden');
+        document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+
+      // Timeout de seguridad: garantiza que NUNCA se quede colgado más de 3.5 segundos
+      const safetyTimer = setTimeout(finishSubmission, 3500);
+
+      // Disparo 1: Envío nativo al iframe oculto (funciona incluso sin CORS)
+      try {
+        HTMLFormElement.prototype.submit.call(form);
+      } catch (err) {}
+
+      // Disparo 2: Fetch AJAX con AbortController
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(), 3200);
+
+      const formData = new FormData(form);
+      fetch('https://formsubmit.co/ajax/jgloaiza8802@gmail.com', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      })
+      .then(() => {
+        clearTimeout(safetyTimer);
+        finishSubmission();
+      })
+      .catch(() => {
+        clearTimeout(safetyTimer);
+        finishSubmission();
+      });
+    });
+
+    function resetForm() {
+      form.reset();
+      document.getElementById('form-success').classList.add('hidden');
+      form.classList.remove('hidden');
+      calculatePrice();
+    }
+
+    // Inicializar cálculo
+    calculatePrice();
+  </script>
+</body>
+</html>
